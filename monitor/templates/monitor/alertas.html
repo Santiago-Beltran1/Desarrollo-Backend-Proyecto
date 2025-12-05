@@ -1,0 +1,66 @@
+{% extends 'monitor/base.html' %}
+{% block content %}
+<h2>Alertas</h2>
+
+<form method="post">
+    {% csrf_token %}
+    <select name="invernadero">
+        {% for i in invernadero %}
+            <option value="{{ i.invernadero_id }}">{{ i.nombre }}</option>
+        {% endfor %}
+    </select>
+    <select name="sensor">
+        <option value="">-- Ninguno --</option>
+        {% for s in sensor %}
+            <option value="{{ s.sensor_id }}">{{ s.codigo_sensor }} - {{ s.tipo }}</option>
+        {% endfor %}
+    </select>
+    <select name="lectura">
+        <option value="">-- Ninguno --</option>
+        {% for l in lectura %}
+            <option value="{{ l.lectura_id }}">{{ l.tipo_medicion }} @ {{ l.fecha_hora }}</option>
+        {% endfor %}
+    </select>
+    <select name="nivel">
+        <option value="informativo">Informativo</option>
+        <option value="advertencia">Advertencia</option>
+        <option value="critica">Crítica</option>
+    </select>
+    <input type="text" name="mensaje" placeholder="Mensaje" required>
+    <select name="usuario_destino">
+        <option value="">-- Ninguno --</option>
+        {% for u in usuario_destino %}
+            <option value="{{ u.usuario_id }}">{{ u.nombre }}</option>
+        {% endfor %}
+    </select>
+    <select name="leida">
+        <option value="False">No</option>
+        <option value="True">Sí</option>
+    </select>
+    <select name="resuelta">
+        <option value="False">No</option>
+        <option value="True">Sí</option>
+    </select>
+    <button type="submit">Agregar Alerta</button>
+</form>
+
+<h3>Lista de Alertas</h3>
+<table border="1">
+    <tr>
+        <th>ID</th><th>Invernadero</th><th>Sensor</th><th>Lectura</th><th>Nivel</th><th>Mensaje</th><th>Usuario Destino</th><th>Leída</th><th>Resuelta</th>
+    </tr>
+    {% for a in objetos %}
+    <tr>
+        <td>{{ a.alerta_id }}</td>
+        <td>{{ a.invernadero.nombre }}</td>
+        <td>{% if a.sensor %}{{ a.sensor.codigo_sensor }}{% endif %}</td>
+        <td>{% if a.lectura %}{{ a.lectura.tipo_medicion }} @ {{ a.lectura.fecha_hora }}{% endif %}</td>
+        <td>{{ a.nivel }}</td>
+        <td>{{ a.mensaje }}</td>
+        <td>{% if a.usuario_destino %}{{ a.usuario_destino.nombre }}{% endif %}</td>
+        <td>{{ a.leida }}</td>
+        <td>{{ a.resuelta }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

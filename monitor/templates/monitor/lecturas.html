@@ -1,0 +1,46 @@
+{% extends 'monitor/base.html' %}
+{% block content %}
+<h2>Lecturas</h2>
+
+<form method="post">
+    {% csrf_token %}
+    <select name="sensor">
+        {% for s in sensor %}
+            <option value="{{ s.sensor_id }}">{{ s.codigo_sensor }} - {{ s.tipo }}</option>
+        {% endfor %}
+    </select>
+    <input type="text" name="tipo_medicion" placeholder="Tipo Medición" required>
+    <input type="number" step="0.001" name="valor" placeholder="Valor" required>
+    <input type="text" name="unidad" placeholder="Unidad">
+    <input type="datetime-local" name="fecha_hora" required>
+    <select name="calidad_dato">
+        <option value="buena">Buena</option>
+        <option value="mala">Mala</option>
+        <option value="incompleta">Incompleta</option>
+    </select>
+    <select name="procesada">
+        <option value="True">Sí</option>
+        <option value="False">No</option>
+    </select>
+    <button type="submit">Agregar Lectura</button>
+</form>
+
+<h3>Lista de Lecturas</h3>
+<table border="1">
+    <tr>
+        <th>ID</th><th>Sensor</th><th>Tipo Medición</th><th>Valor</th><th>Unidad</th><th>Fecha/Hora</th><th>Calidad</th><th>Procesada</th>
+    </tr>
+    {% for l in objetos %}
+    <tr>
+        <td>{{ l.lectura_id }}</td>
+        <td>{{ l.sensor.codigo_sensor }}</td>
+        <td>{{ l.tipo_medicion }}</td>
+        <td>{{ l.valor }}</td>
+        <td>{{ l.unidad }}</td>
+        <td>{{ l.fecha_hora }}</td>
+        <td>{{ l.calidad_dato }}</td>
+        <td>{{ l.procesada }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

@@ -1,0 +1,52 @@
+{% extends 'monitor/base.html' %}
+{% block content %}
+<h2>Sensores</h2>
+
+<form method="post">
+    {% csrf_token %}
+    <input type="text" name="codigo_sensor" placeholder="Código Sensor" required>
+    <select name="tipo">
+        <option value="temperatura">Temperatura</option>
+        <option value="humedad">Humedad</option>
+        <option value="co2">CO2</option>
+        <option value="pm2_5">PM2.5</option>
+        <option value="pm10">PM10</option>
+        <option value="iluminacion">Iluminación</option>
+        <option value="multisensor">Multisensor</option>
+    </select>
+    <input type="text" name="modelo" placeholder="Modelo">
+    <select name="invernadero">
+        {% for inv in invernadero %}
+            <option value="{{ inv.invernadero_id }}">{{ inv.nombre }}</option>
+        {% endfor %}
+    </select>
+    <input type="number" step="0.000001" name="latitud" placeholder="Latitud">
+    <input type="number" step="0.000001" name="longitud" placeholder="Longitud">
+    <input type="date" name="fecha_instalacion">
+    <select name="estado">
+        <option value="activo">Activo</option>
+        <option value="inactivo">Inactivo</option>
+        <option value="mantenimiento">Mantenimiento</option>
+    </select>
+    <button type="submit">Agregar Sensor</button>
+</form>
+
+<h3>Lista de Sensores</h3>
+<table border="1">
+    <tr>
+        <th>ID</th><th>Código</th><th>Tipo</th><th>Modelo</th><th>Invernadero</th><th>Lat</th><th>Lon</th><th>Estado</th>
+    </tr>
+    {% for s in objetos %}
+    <tr>
+        <td>{{ s.sensor_id }}</td>
+        <td>{{ s.codigo_sensor }}</td>
+        <td>{{ s.tipo }}</td>
+        <td>{{ s.modelo }}</td>
+        <td>{{ s.invernadero.nombre }}</td>
+        <td>{{ s.latitud }}</td>
+        <td>{{ s.longitud }}</td>
+        <td>{{ s.estado }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends 'monitor/base.html' %}
+{% block content %}
+<h2>Panel de Control</h2>
+<div class="panel-container">
+
+    <a href="{% url 'usuarios' %}" class="panel-card">
+        <h3>Usuarios</h3>
+        <p>Gestiona los usuarios del sistema</p>
+    </a>
+
+    <a href="{% url 'invernaderos' %}" class="panel-card">
+        <h3>Invernaderos</h3>
+        <p>Visualiza y administra los invernaderos</p>
+    </a>
+
+    <a href="{% url 'sensores' %}" class="panel-card">
+        <h3>Sensores</h3>
+        <p>Gestiona los sensores de cada invernadero</p>
+    </a>
+
+    <a href="{% url 'lecturas' %}" class="panel-card">
+        <h3>Lecturas</h3>
+        <p>Consulta las lecturas de los sensores</p>
+    </a>
+
+    <a href="{% url 'alertas' %}" class="panel-card">
+        <h3>Alertas</h3>
+        <p>Revisa y administra las alertas del sistema</p>
+    </a>
+
+</div>
+{% endblock %}

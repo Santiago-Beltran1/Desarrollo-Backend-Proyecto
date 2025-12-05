@@ -1,0 +1,41 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Monitoreo Invernaderos</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="{% static 'monitor/css/styles.css' %}">
+</head>
+<body>
+    <header>
+        <h1>Monitoreo de Calidad del Aire - Invernaderos</h1>
+        {% if user.is_authenticated %}
+        <nav>
+            <a href="{% url 'panel' %}">Panel</a>
+            <a href="{% url 'usuarios' %}">Usuarios</a>
+            <a href="{% url 'invernaderos' %}">Invernaderos</a>
+            <a href="{% url 'sensores' %}">Sensores</a>
+            <a href="{% url 'lecturas' %}">Lecturas</a>
+            <a href="{% url 'alertas' %}">Alertas</a>
+            <a href="{% url 'logout' %}" class="logout-btn">Logout</a>
+        </nav>
+        {% endif %}
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <div class="footer-container">
+            <p>&copy; David Santiago Beltran Pedraza - Proyecto Backend Plataforma Monitoreo de Aire para Invernaderos</p>
+            <div class="footer-links">
+                <a href="#">Sobre la página</a>
+                <a href="#">Contacto</a>
+                <a href="#">Poli</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
